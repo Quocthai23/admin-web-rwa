@@ -1,0 +1,36 @@
+services:
+  web:
+    image: mtx-admin-web:prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5080}
+    container_name: mtx-admin-web
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    shm_size: '256mb'
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '--quiet',
+          '--tries=1',
+          '--spider',
+          'http://127.0.0.1:80/',
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - backend-prod-network
+
+networks:
+  backend-prod-network:
+    external: true

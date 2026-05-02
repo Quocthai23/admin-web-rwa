@@ -1,0 +1,36 @@
+services:
+  web:
+    image: mtx-admin-web:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5080}
+    container_name: mtx-admin-web-dev
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      WEB_PORT: ${WEB_PORT:-5173}
+    ports:
+      - '${WEB_PORT:-5173}:${WEB_PORT:-5173}'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    shm_size: '256mb'
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '--quiet',
+          '--tries=1',
+          '--spider',
+          'http://127.0.0.1:${WEB_PORT:-5173}/',
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

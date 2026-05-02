@@ -1,0 +1,17 @@
+# Ignore artifacts:
+build
+coveragedist
+node_modules
+
+# Ignore files:
+*.min.js
+*.min.css
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Ignore generated files:
+.next
+.vite
+.env*
+.DS_Store
